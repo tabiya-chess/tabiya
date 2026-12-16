@@ -155,21 +155,54 @@ async function run(req) {
 }
 
 // Starts a run unless one is already going (in this tab or another).
+
 export async function startRun(req) {
   if (isRunning()) throw new Error('A run is already in progress.');
+
   await mirrorStatus().catch(() => {});
+
+  const browserNavigator =
+    typeof navigator !== 'undefined' ? navigator : null;
+
   let wake = null;
-  try { wake = await navigator.wakeLock?.request('screen'); } catch { /* not allowed */ }
-  const work = async () => run(req);
+
   try {
-    if (navigator.locks) {
-      await navigator.locks.request('tabiya-run', { ifAvailable: true }, async (lock) => {
-        if (!lock) { set({ phase: 'error', error: 'Another Tabiya tab is already running an analysis. Use that one, or close it first.' }); return; }
-        await work();
-      });
-    } else await work();
-  } finally { try { await wake?.release(); } catch { /* ignore */ } }
+    wake = await browserNavigator?.wakeLock?.request('screen');
+  } catch {
+    // Wake lock is optional and may not be available.
+  }
+
+  const work = async () => run(req);
+
+  try {
+    if (browserNavigator?.locks) {
+      await browserNavigator.locks.request(
+        'tabiya-run',
+        { ifAvailable: true },
+        async (lock) => {
+          if (!lock) {
+            set({
+              phase: 'error',
+              error: 'Another Tabiya tab is already running an analysis. Use that one, or close it first.'
+            });
+            return;
+          }
+
+          await work();
+        }
+      );
+    } else {
+      await work();
+    }
+  } finally {
+    try {
+      await wake?.release();
+    } catch {
+      // Ignore wake lock release errors.
+    }
+  }
 }
+
 
 export async function loadCounts(user) {
   const c = await counts(user || undefined);
