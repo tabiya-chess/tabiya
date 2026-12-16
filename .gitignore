@@ -1,0 +1,19 @@
+# dependencies and build output
+node_modules/
+dist/
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# your games and analysis live here: never commit them
+legacy/server/data/
+
+# misc
+*.log
+.DS_Store
+Thumbs.db
+.env
+
+# copied from node_modules by scripts/copy-engine.mjs
+public/engine/

@@ -1,0 +1,39 @@
+name: Bug report
+description: Something is broken or behaves strangely
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: "1. Open Engine and sync\n2. ...\n3. ..."
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and version
+      placeholder: Chrome 130, Firefox 132...
+    validations:
+      required: true
+  - type: dropdown
+    id: source
+    attributes:
+      label: Where did the games come from?
+      options:
+        - chess.com download
+        - PGN file or pasted text
+        - Sample games
+        - Not applicable
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else (error text, screenshot)
+      description: Please do not paste private data.

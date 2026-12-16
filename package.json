@@ -1,0 +1,52 @@
+{
+  "name": "tabiya",
+  "version": "0.1.0",
+  "description": "Personal chess game review that runs entirely in your browser: chess.com games and PGN files, analysed move by move with Stockfish compiled to WebAssembly, saved in your browser.",
+  "license": "GPL-3.0-or-later",
+  "private": true,
+  "type": "module",
+  "keywords": [
+    "chess",
+    "chess.com",
+    "pgn",
+    "game-analysis",
+    "react",
+    "stockfish",
+    "wasm",
+    "indexeddb"
+  ],
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "scripts": {
+    "predev": "node scripts/copy-engine.mjs",
+    "dev": "vite --host 127.0.0.1",
+    "prebuild": "node scripts/copy-engine.mjs",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "node --test \"tests/*.test.js\"",
+    "demo-data": "node scripts/generate-demo.mjs && python scripts/enrich_demo.py"
+  },
+  "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^5.3.0",
+    "@fontsource-variable/hanken-grotesk": "^5.3.0",
+    "chess.js": "^1.4.0",
+    "react": "^19.3.1",
+    "react-chessboard": "^5.12.4",
+    "react-dom": "^19.3.1",
+    "stockfish": "^19.0.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.0",
+    "fake-indexeddb": "^6.2.8",
+    "vite": "^8.3.8"
+  },
+  "homepage": "https://tabiya-chess.github.io/tabiya/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tabiya-chess/tabiya.git"
+  },
+  "bugs": {
+    "url": "https://github.com/tabiya-chess/tabiya/issues"
+  }
+}

@@ -1,0 +1,44 @@
+name: CI
+
+# Runs the tests and a production build on every push and every pull request.
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ["20", "22"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Test (includes the real Stockfish WASM run)
+        run: npm test
+
+      - name: Build (also copies the Stockfish files into public/engine)
+        run: npm run build
+
+      - name: Check the engine files made it into the build
+        run: |
+          test -f dist/engine/stockfish-19-lite-single.js
+          test -f dist/engine/stockfish-19-lite-single.wasm

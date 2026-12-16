@@ -1,0 +1,10 @@
+{
+  "name": "Tabiya",
+  "short_name": "Tabiya",
+  "description": "Your chess games, reviewed with Stockfish in your browser.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4f4f2",
+  "theme_color": "#1d3b32",
+  "icons": [{ "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
